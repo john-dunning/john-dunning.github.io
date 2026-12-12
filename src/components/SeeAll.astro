@@ -1,0 +1,30 @@
+---
+interface Props {
+	href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<li>
+	<a href={href}><slot /></a>
+</li>
+
+<style>
+	li {
+		font-family: var(--font-mono);
+		font-size: .75rem;
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+
+	a::after {
+		content: " \2192";
+	}
+</style>

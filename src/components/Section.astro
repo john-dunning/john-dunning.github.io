@@ -23,21 +23,55 @@ const { title, href } = Astro.props;
 	</div>
 </article>
 
-<style>
+<style lang="scss">
 	article {
-		margin-top: 6rem;
+		margin-top: 4.75rem;
 	}
 
+		/* the title matches the site name's size and spacing, and sticks to the
+			 top of the page while its section scrolls by.  since the main column
+			 starts right after the site name's slash, the header then reads as
+			 johndunning.com/github, johndunning.com/yalpf, etc. */
 	h2 {
-		font-size: 1.75rem;
-		margin-bottom: .75rem;
+		font-size: var(--header-font-size);
+		line-height: var(--header-line-height);
+		background: var(--color-background);
+		padding: var(--header-padding);
+		margin: 0;
+
+		@media (min-width: 721px) {
+			position: sticky;
+			top: 0;
+			z-index: 2;
+
+				/* fade out the content that scrolls up behind the title */
+			&::after {
+				content: "";
+				background: linear-gradient(var(--color-background), transparent);
+				height: 1rem;
+				position: absolute;
+				inset: 100% 0 auto 0;
+				pointer-events: none;
+			}
+		}
+
+		a {
+			text-decoration: none;
+		}
+
+		a:visited {
+			color: var(--text-color-accent);
+		}
 	}
 
-	h2 a:visited {
-		color: var(--text-color-accent);
+	.container > :global(p) {
+		font-size: 1.1875rem;
+		font-style: italic;
+		color: var(--text-color-secondary);
+		margin-top: .25rem;
 	}
 
 	ul {
-		margin-top: 1.5rem;
+		margin-top: 2rem;
 	}
 </style>

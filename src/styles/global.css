@@ -1,19 +1,26 @@
 :root {
 	color-scheme: light dark;
 
+		/* Trebuchet can't be served as a webfont, so the fallback face defined in
+			 Fonts.astro stands in for it on platforms that don't ship it */
+	--font-heading: "Trebuchet MS", "Trebuchet Fallback", system-ui, sans-serif;
+	--font-body: "Literata Variable", Georgia, serif;
+	--font-mono: ui-monospace, Menlo, Consolas, Monaco, "Liberation Mono",
+		"DejaVu Sans Mono", "Courier New", monospace;
+
 	--text-color-accent: #cc3300;
-	--text-color-primary: #000;
+	--text-color-primary: #1a1a1a;
 	--text-color-secondary: #666;
 	--text-color-muted: #333;
 	--color-background: #fff;
-	--color-surface: #f3f3f3;
-	--color-border: #ccc;
-	--color-link-hover: #999999;
+	--color-surface: #f4f4f4;
+	--color-border: #e0e0e0;
+	--color-link-underline: color-mix(in oklab, var(--text-color-accent) 35%, transparent);
 	--color-link-visited: #883300;
-	--color-code-bg: #f3f3f3;
-	--color-code-text: #111;
-	--color-inline-code: #111;
-	--header-primary: #000;
+	--color-code-bg: #f4f4f4;
+	--color-code-text: #1a1a1a;
+	--color-inline-code: #1a1a1a;
+	--header-primary: #1a1a1a;
 	--header-secondary: #666;
 
 	font-size: 16px;
@@ -22,40 +29,58 @@
 	--spacing-lg: 2.5rem;
 	--spacing-xl: 5rem;
 	--content-w: 60rem;
+	--measure: 41rem;
+
+		/* the site name, the section name next to it and the section titles on
+			 the home page all share these, so that a title lines up with the site
+			 name when it sticks to the top of the page */
+	--header-font-size: 1.75rem;
+	--header-line-height: 1.2;
+	--header-padding: 1.25rem 0 .75rem;
+
+		/* the gutter between the main column and the notes in the left margin */
+	--margin-note-gap: 2rem;
+	--margin-note-w: 11rem;
 
 	@media (max-width: 1100px) {
 		--content-w: 52rem;
+	}
+
+		/* shrink the header on phones so the site and section names fit on one line */
+	@media (max-width: 720px) {
+		--header-font-size: clamp(1.25rem, 6.5vw, 1.75rem);
 	}
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
 		color-scheme: dark;
-		--text-color-accent: #ee3300;
-		--text-color-primary: #f5f5f6;
-		--text-color-secondary: #b6b7bc;
-		--text-color-muted: #d6d7dc;
-		--color-background: #202020;
-		--color-surface: #303030;
-		--color-border: #555;
-		--color-link-hover: #ffb48a;
-		--color-link-visited: #d2694b;
-		--color-code-bg: #3a3a3a;
-		--color-code-text: #f2f2f2;
-		--color-inline-code: #f2f2f2;
-		--header-primary: #eee;
-		--header-secondary: #aaa;
+		--text-color-accent: #ff7043;
+		--text-color-primary: #ececec;
+		--text-color-secondary: #a8a8a8;
+		--text-color-muted: #d0d0d0;
+		--color-background: #1c1c1c;
+		--color-surface: #2a2a2a;
+		--color-border: #3a3a3a;
+		--color-link-visited: #d98a6c;
+		--color-code-bg: #2a2a2a;
+		--color-code-text: #ececec;
+		--color-inline-code: #ececec;
+		--header-primary: #ececec;
+		--header-secondary: #a8a8a8;
 	}
 }
 
 html {
-	font-family: "Trebuchet MS", system-ui, sans-serif;
+	font-family: var(--font-body);
 	color: var(--text-color-primary);
 	background-color: var(--color-background);
+	-webkit-font-smoothing: antialiased;
 }
 
 body {
-	line-height: 1.25;
+	font-size: 1.0625rem;
+	line-height: 1.55;
 	padding: 0 max(var(--spacing-md), (100vw - var(--content-w)) / 2);
 	margin: auto;
 }
@@ -68,6 +93,16 @@ body > .content {
 		"sidebar main";
 	grid-template-columns: min-content 1fr;
 
+		/* a pinned site name needs the whole left column, since it can only
+			 stay stuck to the top of the window within its own grid area */
+	@media (min-width: 721px) {
+		&:has(> .site-name.pinned) {
+			grid-template-areas:
+				"site-name header"
+				"site-name main";
+		}
+	}
+
 	@media (max-width: 720px) {
 		grid-template-areas:
 			"site-name header"
@@ -77,12 +112,20 @@ body > .content {
 }
 
 main {
+	max-width: var(--measure);
 	position: relative;
 }
 
+::selection {
+	background: color-mix(in oklab, var(--text-color-accent) 25%, var(--color-background));
+}
+
 h1, h2, h3, h4 {
+	font-family: var(--font-heading);
 	font-weight: bold;
-	color: var(--text-color-secondary);
+	line-height: 1.2;
+	color: var(--text-color-primary);
+	text-wrap: balance;
 }
 
 h1 {
@@ -96,7 +139,7 @@ h2 {
 }
 
 p {
-	margin-bottom: var(--spacing-sm);
+	margin-bottom: 1em;
 }
 
 p:last-of-type {
@@ -104,20 +147,21 @@ p:last-of-type {
 }
 
 a {
-	text-decoration: none;
-}
-
-a:hover {
-	text-decoration: underline;
-	color: var(--color-link-hover);
-}
-
-a, a:link, a:hover, a:active {
 	color: var(--text-color-accent);
+	text-decoration-line: underline;
+	text-decoration-color: var(--color-link-underline);
+	text-decoration-thickness: 1px;
+	text-underline-offset: .18em;
+	transition: color .15s, text-decoration-color .15s;
 }
 
 a:visited {
 	color: var(--color-link-visited);
+}
+
+a:hover {
+	color: var(--text-color-accent);
+	text-decoration-color: currentColor;
 }
 
 strong {
@@ -158,9 +202,8 @@ sup {
 }
 
 code {
-	font-family: Consolas, Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
-	Bitstream Vera Sans Mono, Courier New, monospace;
-	font-size: .85em;
+	font-family: var(--font-mono);
+	font-size: .82em;
 	background-color: var(--color-code-bg);
 	color: var(--color-code-text);
 	padding: .15em .3em;

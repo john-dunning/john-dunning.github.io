@@ -10,7 +10,7 @@ const [section, ...restOfPath] = Astro.url.pathname
 	.filter(Boolean);
 ---
 
-<div class="site-name">
+<div class:list={["site-name", { pinned: !section }]}>
 	<a href={base("/")} aria-current={section ? undefined : "page"}>
 		john<strong>dunning</strong>.com/
 	</a>
@@ -24,11 +24,17 @@ const [section, ...restOfPath] = Astro.url.pathname
 
 <style lang="scss">
 	header, .site-name {
-		color: var(--header-secondary);
-		font-size: 1.75rem;
+		font-family: var(--font-heading);
+		font-size: var(--header-font-size);
 		font-weight: bold;
-		margin: 1.25rem 0 2rem 0;
+		line-height: var(--header-line-height);
+		color: var(--header-secondary);
+		padding: var(--header-padding);
 		position: relative;
+
+		& a {
+			text-decoration: none;
+		}
 
 		& a[aria-current] {
 			pointer-events: none;
@@ -37,6 +43,18 @@ const [section, ...restOfPath] = Astro.url.pathname
 
 	.site-name {
 		grid-area: site-name;
+
+			/* on the home page, keep the site name at the top of the window, so
+				 that each section title can slide in next to it.  see Section.astro. */
+		@media (min-width: 721px) {
+			&.pinned {
+				background: var(--color-background);
+				align-self: start;
+				position: sticky;
+				top: 0;
+				z-index: 3;
+			}
+		}
 
 		& a {
 			color: var(--header-secondary);
@@ -49,9 +67,16 @@ const [section, ...restOfPath] = Astro.url.pathname
 
 	header {
 		color: var(--text-color-accent);
+		margin-bottom: 1.25rem;
 		grid-area: header;
 
-		& a:visited {
+			/* keep the header a full line tall on the home page, where it has no
+				 section name in it */
+		&::before {
+			content: "\200b";
+		}
+
+		& a, & a:visited {
 			color: inherit;
 		}
 	}

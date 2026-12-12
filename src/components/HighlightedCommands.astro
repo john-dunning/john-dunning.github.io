@@ -1,6 +1,7 @@
 ---
 import SectionItem from "@/components/SectionItem.astro";
 import Section from "@/components/Section.astro";
+import SeeAll from "@/components/SeeAll.astro";
 import { getCommands } from "@/utils/getCommands";
 import { base } from "@/utils/urls";
 
@@ -36,7 +37,5 @@ const highlights = Highlights.map((highlightName) => commands.find(({ data: { na
 		/>
 	))}
 
-	<li>
-		<a href="fireworks/">See all the extensions</a>
-	</li>
+	<SeeAll href="fireworks/">See all the extensions</SeeAll>
 </Section>

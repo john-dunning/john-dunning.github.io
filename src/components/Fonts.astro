@@ -1,0 +1,22 @@
+---
+import "@fontsource-variable/literata/wght.css";
+import "@fontsource-variable/literata/wght-italic.css";
+import fallbackURL from "@fontsource/fira-sans/files/fira-sans-latin-600-normal.woff2?url";
+
+	// Trebuchet MS ships with Windows, macOS and iOS, but its license doesn't
+	// allow serving it as a webfont.  so the heading font stack names it first,
+	// followed by this stand-in for Android and Linux.  browsers only download
+	// a webfont when it's actually needed to render some text, so anyone who
+	// has Trebuchet installed never fetches the fallback.  Fira Sans SemiBold is
+	// the closest free match to Trebuchet Bold, which is the only weight the
+	// headings use.  it runs slightly narrower, hence the size-adjust.
+const fallbackFace = `@font-face {
+	font-family: "Trebuchet Fallback";
+	font-weight: 700;
+	font-display: swap;
+	size-adjust: 102.5%;
+	src: url("${fallbackURL}") format("woff2");
+}`;
+---
+
+<style is:inline set:html={fallbackFace}></style>

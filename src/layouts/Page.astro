@@ -3,6 +3,7 @@ import "../styles/reset.css";
 import "../styles/global.css";
 import Metadata, { type MetadataProp } from "@/components/Metadata.astro";
 import GoogleAnalytics from "@/components/GoogleAnalytics.astro";
+import Fonts from "@/components/Fonts.astro";
 import { base } from "@/utils/urls.ts";
 
 interface Props {
@@ -39,6 +40,7 @@ const meta = {
 	<meta name="color-scheme" content="dark light" />
 	<title>{pageTitle}</title>
 
+	<Fonts />
 	<Metadata meta={meta} />
 	<GoogleAnalytics />
 </head>

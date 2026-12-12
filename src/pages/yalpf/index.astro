@@ -39,16 +39,19 @@ const meta = {
 		container-type: inline-size;
 
 		h1 {
-			font-size: 2rem;
-			margin-bottom: var(--spacing-xl);
+			font-size: clamp(2.25rem, 8vw, 3.25rem);
+			line-height: 1.05;
+			letter-spacing: -.025em;
+			margin: 2.5rem 0 2rem 0;
 		}
 
 		& > img {
-			margin-bottom: var(--spacing-xl);
+			margin-bottom: 3rem;
 		}
 
 		:global(h2) {
-			font-size: 1.5rem;
+			font-size: 1.625rem;
+			letter-spacing: -.01em;
 			margin: 3rem 0 0.75rem 0;
 		}
 
@@ -58,7 +61,12 @@ const meta = {
 		}
 
 		:global(li) {
+			list-style-type: "\2013\20\20";
 			margin-bottom: var(--spacing-sm);
+		}
+
+		:global(li::marker) {
+			font-weight: normal;
 		}
 
 		:global(li) > :global(ul) {
@@ -73,6 +81,8 @@ const meta = {
 				height: auto;
 				object-fit: contain;
 				object-position: left;
+				border: 1px solid var(--color-border);
+				border-radius: 4px;
 				margin: var(--spacing-sm) 0;
 			}
 		}

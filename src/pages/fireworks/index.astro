@@ -60,21 +60,57 @@ const meta: MetadataProp = {
 
 	li {
 		margin-bottom: var(--spacing-lg);
+		position: relative;
 
 		h2 {
-			font-size: 1.25rem;
+			font-size: 1.375rem;
 			margin-bottom: .5rem;
+			gap: .25rem 1rem;
+			flex-wrap: wrap;
 			justify-content: space-between;
-			align-items: center;
+			align-items: baseline;
 			display: flex;
 
+			& > a, & > a:visited {
+				color: var(--text-color-primary);
+				text-decoration-color: transparent;
+			}
+
+			& > a:hover {
+				color: var(--text-color-accent);
+				text-decoration-color: currentColor;
+			}
+
 			& > span {
-				font-size: .8rem;
+				font-family: var(--font-mono);
+				font-size: .75rem;
+				font-weight: normal;
+				white-space: nowrap;
+
+				a {
+					text-decoration: none;
+				}
 
 				time {
 					color: var(--text-color-secondary);
-					font-weight: normal;
 					margin-left: .5rem;
+				}
+
+					/* when there's a left column, move the download link and date
+						 into it as margin notes */
+				@media (min-width: 721px) {
+					width: var(--margin-note-w);
+					gap: .2rem;
+					flex-direction: column;
+					align-items: flex-end;
+					display: flex;
+					position: absolute;
+					top: .45rem;
+					right: calc(100% + var(--margin-note-gap));
+
+					time {
+						margin: 0;
+					}
 				}
 			}
 		}

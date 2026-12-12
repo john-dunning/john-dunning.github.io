@@ -19,22 +19,70 @@ const { title, href, addMore } = Astro.props;
 		<slot />
 	</ParaWithMore>
 
-	<p>
-		<slot name="extra" />
-	</p>
+	{Astro.slots.has("extra") &&
+		<p class="extra">
+			<slot name="extra" />
+		</p>
+	}
 </li>
 
-<style>
+<style lang="scss">
 	li {
-		margin-bottom: 1.5rem;
+		margin-bottom: 1.75rem;
+		position: relative;
 	}
 
 	h3 {
-		font-size: 1rem;
-		margin-bottom: .5rem;
+		font-size: 1.1875rem;
+		margin-bottom: .2rem;
+
+		a, a:visited {
+			color: var(--text-color-primary);
+			text-decoration-color: transparent;
+		}
+
+		a:hover {
+			color: var(--text-color-accent);
+			text-decoration-color: currentColor;
+		}
 	}
 
-	p {
-		padding: 0 var(--spacing-lg);
+	.extra {
+		font-family: var(--font-mono);
+		font-size: .75rem;
+		margin: .5rem 0 0 0;
+
+		:global(span) {
+			gap: .2rem 1.25rem;
+			flex-wrap: wrap;
+			display: flex;
+		}
+
+		:global(a), :global(a:visited) {
+			color: var(--text-color-secondary);
+			text-decoration: none;
+		}
+
+		:global(a:hover) {
+			color: var(--text-color-accent);
+		}
+
+		:global(a)::after {
+			content: " \2197";
+		}
+
+			/* when there's a left column, move the links into it as margin notes */
+		@media (min-width: 721px) {
+			width: var(--margin-note-w);
+			margin: 0;
+			position: absolute;
+			top: .3rem;
+			right: calc(100% + var(--margin-note-gap));
+
+			:global(span) {
+				flex-direction: column;
+				align-items: flex-end;
+			}
+		}
 	}
 </style>

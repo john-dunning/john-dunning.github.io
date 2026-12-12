@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Section from "@/components/Section.astro";
 import SectionItem from "@/components/SectionItem.astro";
+import SeeAll from "@/components/SeeAll.astro";
 import HighlightedCommands from "@/components/HighlightedCommands.astro";
 ---
 
@@ -76,14 +77,11 @@ import HighlightedCommands from "@/components/HighlightedCommands.astro";
 
 			<span slot="extra">
 				<a href="https://fwextensions.github.io/quick-score-demo/">Demo</a>
-				&nbsp;&nbsp;&nbsp;
 				<a href="https://www.npmjs.com/package/quick-score">npm package</a>
 			</span>
 		</SectionItem>
 
-		<li>
-			<a href="https://github.com/fwextensions?tab=repositories">See all the repos</a>
-		</li>
+		<SeeAll href="https://github.com/fwextensions?tab=repositories">See all the repos</SeeAll>
 	</Section>
 
 	<Section

@@ -27,25 +27,35 @@ const { title, heroImage } = Astro.props;
 		object-fit: contain;
 		display: block;
 	}
+
+	/* the screenshots are mostly bright white UI, so tone them down a bit */
+	@media (prefers-color-scheme: dark) {
+		article img {
+			filter: brightness(.88);
+		}
+	}
 </style>
 
 <style lang="scss">
 	h1:first-of-type {
-		font-size: 2rem;
-		margin-bottom: 3rem;
+		font-size: clamp(2.25rem, 8vw, 3.25rem);
+		line-height: 1.05;
+		letter-spacing: -.025em;
+		margin: 2.5rem 0 2rem 0;
 	}
 
 	article {
 		container-type: inline-size;
 
 		:global(h2) {
-			font-size: 1.5rem;
+			font-size: 1.625rem;
+			letter-spacing: -.01em;
 			margin: 3rem 0 0.75rem 0;
 		}
 
 		:global(h3) {
-			font-size: 1.25rem;
-			margin: 1.5rem 0 0.5rem 0;
+			font-size: 1.1875rem;
+			margin: 2rem 0 0.5rem 0;
 		}
 
 		:global(blockquote) {
@@ -71,7 +81,12 @@ const { title, heroImage } = Astro.props;
 		}
 
 		:global(ul li) {
+			list-style-type: "\2013\20\20";
 			margin-bottom: .25em;
+		}
+
+		:global(ul li::marker) {
+			font-weight: normal;
 		}
 
 		:global(table) {
@@ -138,6 +153,8 @@ const { title, heroImage } = Astro.props;
 				height: auto;
 				object-fit: contain;
 				object-position: left;
+				border: 1px solid var(--color-border);
+				border-radius: 4px;
 				margin: var(--spacing-sm) 0;
 			}
 		}

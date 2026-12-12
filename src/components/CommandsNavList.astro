@@ -33,14 +33,33 @@ const currentPage = fullPath.slice(fullPath.lastIndexOf("/") + 1);
 		}
 
 		li {
-			font-size: smaller;
-			margin-bottom: .5em;
+			font-size: .8125rem;
+			line-height: 1.35;
+			margin-bottom: .45em;
+			position: relative;
+		}
+
+		a, a:visited {
+			color: var(--text-color-secondary);
+			text-decoration: none;
+		}
+
+		a:hover {
+			color: var(--text-color-accent);
 		}
 
 		li a[aria-current] {
-			color: var(--text-color-secondary);
+			color: var(--text-color-primary);
 			font-weight: bold;
 			pointer-events: none;
+
+				/* mark the current page with the same slash as the site name */
+			&::before {
+				content: "/";
+				color: var(--text-color-accent);
+				position: absolute;
+				left: -.75em;
+			}
 		}
 	}
 
